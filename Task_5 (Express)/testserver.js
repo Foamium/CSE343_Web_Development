@@ -74,7 +74,9 @@ app.post("/posts/:id/comments", (req, res) => {
 })
 
 app.put("/posts/:id", (req, res) => {
-    if (!req.body || (!Object.hasOwn(req.body, "title") && !Object.hasOwn(req.body, "content"))){
+    const hasTitle = Object.hasOwn(req.body, "title")
+    const hasContent = Object.hasOwn(req.body, "content")
+    if (!req.body || (!hasTitle && !hasContent)){
         return res.status(400).send("Request body does not match keys or is empty.")
     }
     const given_id = parseInt(req.params.id)
@@ -82,7 +84,7 @@ app.put("/posts/:id", (req, res) => {
     if (post_index === -1) {
         return res.status(404).send("Id not found.")
     }
-    posts[post_index] = {...posts[post_index], "title": Object.hasOwn(req.body, "title") ? req.body["title"] : posts[post_index].title, "content": Object.hasOwn(req.body, "content") ? req.body["content"] : posts[post_index].content}
+    posts[post_index] = {...posts[post_index], "title": hasTitle ? req.body["title"] : posts[post_index].title, "content": hasContent ? req.body["content"] : posts[post_index].content}
     console.log(`Updating post ${given_id}`)
     return res.status(204).end()
 })
