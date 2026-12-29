@@ -21,9 +21,7 @@ WORKDIR /usr/src/app
 # Leverage a bind mounts to package.json and package-lock.json to avoid having to copy them into
 # into this layer.
 COPY package.json package-lock.json ./
-ARG RAILWAY_SERVICE_ID
-RUN --mount=type=cache,id=s/${RAILWAY_SERVICE_ID}-/root/.npm,target=/root/.npm \
-    npm ci --omit=dev
+RUN npm ci --omit=dev
 
 # Run the application as a non-root user.
 USER node
