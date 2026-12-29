@@ -1,0 +1,32 @@
+name: Task7 CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Task_7_(Deployment)/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'Task_7_(Deployment)/**'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    # Automatically runs all 'run' commands inside this subfolder
+    defaults:
+      run:
+        working-directory: ./Task_7_(Deployment)
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ./Task_7_(Deployment)/package-lock.json
+
+      - run: npm install
+      - run: npm test
+      - name: Docker build check 
+        run: docker build -t first-time .

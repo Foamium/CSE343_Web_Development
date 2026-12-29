@@ -1,12 +1,6 @@
-const express = require('express');
 const mongoose = require('mongoose');
-const postRouter = require('./routes/postRouter');
 const uri = process.env.MONGO_URI;
-const app = express();
-
-app.use(express.json());
-
-app.use('/posts', postRouter)
+const app = require('./app');
 
 const databaseConnect = async () => {
     try {
